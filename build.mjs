@@ -275,9 +275,9 @@ const indexBody = `
 <div class="phone-to">To: ${C.phone}</div>
 <div class="phone-body">
 <div class="bubble out"><span class="who">You</span>START</div>
-<div class="bubble in"><span class="who">${C.sender}</span>${ENROLL_PROMPT}</div>
+<div class="bubble in">${ENROLL_PROMPT}</div>
 <div class="bubble out"><span class="who">You</span>Y</div>
-<div class="bubble in"><span class="who">${C.sender}</span>${ENROLL_DONE}</div>
+<div class="bubble in">${ENROLL_DONE}</div>
 </div>
 <div class="phone-input"><span>Text Message</span><span class="send">Send</span></div>
 </div>
