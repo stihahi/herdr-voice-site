@@ -269,7 +269,7 @@ const indexBody = `
 
 <h2>What ${C.brand} is</h2>
 <p>${C.description}</p>
-<p>It exists so the operator can check on and steer agents that run on a computer at home without opening a laptop. You text a request; the assistant replies with the result, or with a short question when it needs a decision.</p>
+<p>Satoshiya is operated by ${C.operatorName} as a personal project. It exists so the operator can check on and steer agents that run on a computer at home without opening a laptop. You text a request; the assistant replies with the result, or with a short question when it needs a decision.</p>
 
 <h2>What the first exchange looks like</h2>
 <div class="split">
@@ -431,8 +431,8 @@ const termsBody = `
 <li>You text <strong>START</strong> to ${C.phone} from your own mobile phone. We reply asking you to confirm.</li>
 <li>You reply <strong>Y</strong>. That confirmation, sent from your number, is your consent to receive replies from ${C.brand}.</li>
 </ol>
-<p>If you send START but do not reply Y, you are not enrolled and nothing further is sent. Messages from the program arrive with the sender name <strong>${C.sender}</strong>. Consent is not a condition of any purchase: the service is free, and nothing is being sold.</p>
-<p>If you send START and do not reply Y, you are not enrolled and no further messages are sent. You can restart at any time by texting START again.</p>
+<p>After your Y reply, we send one final confirmation: <em>${ENROLL_DONE}</em> Enrollment is complete when that message is sent.</p>
+<p>If you send START but do not reply Y, you are not enrolled and nothing further is sent. You can restart at any time by texting START again. Consent is not a condition of any purchase: the service is free, and nothing is being sold. Messages from the program arrive with the sender name <strong>${C.sender}</strong>.</p>
 <p>By opting in you agree to these Terms of Service and to the <a href="./privacy.html">Privacy Policy</a>. If you do not agree, do not text START, or text STOP to leave.</p>
 
 <h2>3. Message frequency</h2>
@@ -552,6 +552,8 @@ const CHECKS = [
   },
   { file: 'privacy.html', label: 'only the owner can view', phrases: ['Only the account owner (the sole recipient) can view messages.'] },
   { file: 'terms.html', label: 'operator name and sender', phrases: ['Satoshiya is operated by Satoshi Iwai.', C.sender] },
+  { file: 'terms.html', label: 'enrollment complete message', phrases: ["You're enrolled", 'Enrollment is complete'] },
+  { file: 'index.html', label: 'operator name', phrases: [C.operatorName] },
   { file: 'index.html', label: 'two steps', phrases: ['Step 1 of 2', '<strong>Reply Y</strong>'] },
   { file: 'privacy.html', label: 'brand and number', phrases: [C.brand, C.phone] },
   { file: 'privacy.html', label: 'processor (Twilio)', phrases: ['Twilio'] },
