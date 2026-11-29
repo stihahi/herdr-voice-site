@@ -9,5 +9,6 @@
   "maxMessagesPerDay": 20,
   "retentionDays": 90,
   "logRetentionDays": 30,
-  "siteUrl": "https://stihahi.github.io/herdr-voice-site"
+  "siteUrl": "https://stihahi.github.io/herdr-voice-site",
+  "senderName": "Satoshiya Agent"
 }

@@ -89,6 +89,7 @@ const C = {
   brand: esc(cfg.brand),
   brandRaw: cfg.brand,
   serviceName: esc(cfg.serviceName),
+  sender: esc(cfg.senderName),
   phone: esc(cfg.phone),
   telHref: esc(telHref),
   email: esc(cfg.contactEmail),
@@ -113,6 +114,11 @@ const RATES = 'Message and data rates may apply.';
 const FREQUENCY = 'Message frequency varies.';
 const CARRIER =
   'Carriers are not liable for delayed or undelivered messages.';
+// 登録はダブルオプトイン（START -> Y の確認）。実際に送る文面と同じものを載せる。
+const ENROLL_PROMPT =
+  `${C.sender}: Reply Y to confirm ${C.brand} alerts. Msg frequency varies; msg & data rates may apply. Reply STOP to cancel, HELP for help.`;
+const ENROLL_DONE =
+  `${C.sender}: You're enrolled. Text HELP for help, STOP to cancel. Msg frequency varies; msg & data rates may apply.`;
 
 // ------------------------------------------------------------------- css ----
 const CSS = String.raw`
@@ -244,13 +250,13 @@ ${navHtml(current, 'footer')}
 const indexBody = `
 <h1>Register for ${C.brand} text messages</h1>
 <div class="hero"><span class="k">Step 1 - the only step</span>Text START to <span class="nb">${C.phone}</span></div>
-<p class="lede">${OPT_IN_SENTENCE} is the whole registration step. Send that one message from your own phone and you get a short confirmation reply. No form, no account, no app to install.</p>
+<p class="lede">${OPT_IN_SENTENCE} is the first step. We reply asking you to confirm, you reply <strong>Y</strong>, and you are enrolled. No form, no account, no app to install.</p>
 
 <h2>Program at a glance</h2>
 <dl class="facts">
 <div><dt>Program name</dt><dd>${C.brand}</dd></div>
 <div><dt>Program number</dt><dd><a href="tel:${C.telHref}">${C.phone}</a></dd></div>
-<div><dt>To register</dt><dd>Text <strong>START</strong> to ${C.phone}</dd></div>
+<div><dt>To register</dt><dd>Text <strong>START</strong> to ${C.phone}, then reply <strong>Y</strong></dd></div>
 <div><dt>To stop</dt><dd>Text <strong>STOP</strong></dd></div>
 <div><dt>To get help</dt><dd>Text <strong>HELP</strong></dd></div>
 <div><dt>Message frequency</dt><dd>Varies; up to about ${C.maxPerDay} messages per day</dd></div>
@@ -264,18 +270,20 @@ const indexBody = `
 
 <h2>What the first exchange looks like</h2>
 <div class="split">
-<div class="phone" role="img" aria-label="An SMS conversation on a phone: the user sends START to ${C.phone} and receives a confirmation reply.">
+<div class="phone" role="img" aria-label="An SMS conversation on a phone: the user sends START to ${C.phone}, receives a request to confirm, replies Y, and is enrolled.">
 <div class="phone-top"><span>Messages</span><span>Today</span></div>
 <div class="phone-to">To: ${C.phone}</div>
 <div class="phone-body">
 <div class="bubble out"><span class="who">You</span>START</div>
-<div class="bubble in"><span class="who">${C.brand}</span>You are subscribed to ${C.brand}. Reply HELP for help, STOP to cancel. Message frequency varies. Message and data rates may apply.</div>
+<div class="bubble in"><span class="who">${C.sender}</span>${ENROLL_PROMPT}</div>
+<div class="bubble out"><span class="who">You</span>Y</div>
+<div class="bubble in"><span class="who">${C.sender}</span>${ENROLL_DONE}</div>
 </div>
 <div class="phone-input"><span>Text Message</span><span class="send">Send</span></div>
 </div>
 <div>
 <p>You type <strong>START</strong> in the phone's own SMS app, to ${C.phone} - the same way you text any other contact. Nothing to install and no link to open.</p>
-<p>The confirmation above is the only message you get until you send something else. After that, you get:</p>
+<p>Those two replies are the only messages you get until you send something else. If you never reply <strong>Y</strong>, nothing else is sent to your number. After you are enrolled, you get:</p>
 <ul>
 <li>Replies to the messages you send - results, short status summaries, and confirmations.</li>
 <li>Occasional completion notices for a task you started earlier, so you do not have to keep asking.</li>
@@ -286,7 +294,7 @@ const indexBody = `
 </div>
 
 <h2>Why you have to text START first</h2>
-<p>US carriers require every SMS program to have a recorded opt-in. For this program that record is the keyword message itself: you text <strong>START</strong> to ${C.phone}, and the message arriving from your number is what enrolls you.</p>
+<p>US carriers require every SMS program to have a recorded opt-in. For this program that record is the keyword exchange itself: you text <strong>START</strong> to ${C.phone}, we reply asking you to confirm, and your <strong>Y</strong> reply is the confirmation we keep. A number that sends START but never confirms is not enrolled.</p>
 <p>Nothing is added on your behalf. The operator cannot subscribe your phone number from a web form, and your number is not placed in the program until your own phone sends the keyword. That is why registration is one text message rather than a signup page.</p>
 <p>If a number has never sent START, it receives no messages from ${C.brand}. You can leave at any time with STOP, and rejoin later with START.</p>
 
@@ -322,7 +330,7 @@ const privacyBody = `
 <dl class="facts">
 <div><dt>Brand / program name</dt><dd>${C.brand}</dd></div>
 <div><dt>Program number</dt><dd>${C.phone}</dd></div>
-<div><dt>How you opt in</dt><dd>Text START to ${C.phone}</dd></div>
+<div><dt>How you opt in</dt><dd>Text START to ${C.phone}, then reply Y to confirm</dd></div>
 <div><dt>How you opt out</dt><dd>Text STOP</dd></div>
 <div><dt>How you get help</dt><dd>Text HELP</dd></div>
 <div><dt>Message frequency</dt><dd>Varies; up to about ${C.maxPerDay} messages per day</dd></div>
@@ -336,7 +344,7 @@ const privacyBody = `
 <ul>
 <li><strong>Your mobile phone number.</strong> The number that sends a keyword or message to ${C.phone}, received from the carrier with each message.</li>
 <li><strong>Message content and metadata.</strong> The text of the messages you send and the text of the automatic replies we send, together with metadata such as when a message was sent or received, the direction of the message, and its delivery status.</li>
-<li><strong>Opt-in and opt-out records.</strong> The keyword you sent (for example START, STOP, or HELP), the date and time, and the number it came from. We keep these as the record of your consent and to honor your choices.</li>
+<li><strong>Opt-in and opt-out records.</strong> The keywords you sent (for example START, Y, STOP, or HELP), the date and time, and the number it came from. We keep these as the record of your consent and to honor your choices.</li>
 <li><strong>Call metadata, if you use the voice feature.</strong> If you call ${C.phone}, we receive call metadata such as the time of the call, its duration, its direction, and the calling number. Call audio is not recorded unless we say so at the time of the call.</li>
 <li><strong>Technical logs.</strong> Error and request records created while handling a message (for example a request identifier, a timestamp, and an error code), used to keep the service running.</li>
 </ul>
@@ -406,12 +414,13 @@ const termsBody = `
 
 <h2>1. The service</h2>
 <p>${C.description}</p>
-<p>The service is a personal assistant reachable by text message at ${C.phone}. You send a message; an automated system interprets it, may act on the operator's home computer using a tool such as herdr, and sends a reply. Replies are automated and no one reads each message before it is sent.</p>
+<p>The service is a personal assistant reachable by text message at ${C.phone}. You send a message; an automated system interprets it, may act on the operator's home computer, and sends a reply. Replies are automated and no one reads each message before it is sent.</p>
 <p>${C.operator}</p>
 <p>The service is provided for convenience and may be changed, limited, or stopped at any time. It is not an emergency service and must not be relied on for urgent or safety-critical matters.</p>
 
 <h2>2. Opting in</h2>
-<p>You join the program by texting <strong>START</strong> to ${C.phone} from your own mobile phone. That message, sent from your number, is your consent to receive replies from ${C.brand}. Consent is not a condition of any purchase: the service is free, and nothing is being sold.</p>
+<p>You join the program in two steps. First you text <strong>START</strong> to ${C.phone} from your own mobile phone; we reply asking you to confirm. Then you reply <strong>Y</strong>. That confirmation, sent from your number, is your consent to receive replies from ${C.brand}. Consent is not a condition of any purchase: the service is free, and nothing is being sold.</p>
+<p>If you send START and do not reply Y, you are not enrolled and no further messages are sent. You can restart at any time by texting START again.</p>
 <p>By opting in you agree to these Terms of Service and to the <a href="./privacy.html">Privacy Policy</a>. If you do not agree, do not text START, or text STOP to leave.</p>
 
 <h2>3. Message frequency</h2>
@@ -501,8 +510,9 @@ const CHECKS = [
   {
     file: 'index.html',
     label: 'opt-in instruction',
-    phrases: [OPT_IN_SENTENCE, 'is the whole registration step', '<strong>START</strong>'],
+    phrases: [OPT_IN_SENTENCE, 'then reply <strong>Y</strong>', '<strong>START</strong>'],
   },
+  { file: 'index.html', label: 'double opt-in exchange', phrases: ['Reply Y to confirm', "You're enrolled"] },
   { file: 'index.html', label: 'frequency', phrases: [FREQUENCY] },
   { file: 'index.html', label: 'rates', phrases: [RATES] },
   {
