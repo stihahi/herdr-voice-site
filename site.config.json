@@ -1,0 +1,13 @@
+{
+  "brand": "herdr voice",
+  "serviceName": "herdr voice",
+  "phone": "+1 (555) 123-4567",
+  "contactEmail": "stihahi@gmail.com",
+  "effectiveDate": "2026-11-28",
+  "operator": "herdr voice is operated by one individual as a personal project. It is not a company, and the operator is the only employee and the only intended user.",
+  "serviceDescription": "herdr voice is a personal SMS assistant. It lets the owner of the phone send a text message to a home-based AI agent system called herdr and receive an automatic reply. Replies are generated automatically, with no human reading each message.",
+  "maxMessagesPerDay": 20,
+  "retentionDays": 90,
+  "logRetentionDays": 30,
+  "siteUrl": "https://stihahi.github.io/herdr-voice-site"
+}

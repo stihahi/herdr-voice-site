@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>herdr voice - Terms of Service</title>
+<meta name="description" content="Terms of service for the herdr voice SMS program at +1 (555) 123-4567: message frequency, rates, STOP and HELP keywords, warranties, and governing law.">
+<meta name="color-scheme" content="light">
+<style>
+:root{
+  --fg:#171b22;--muted:#525c6b;--line:#d5dbe4;--bg:#ffffff;--wash:#f4f6f9;
+  --accent:#1949c9;--accent-ink:#12379b;--ok:#0b6641;--warn:#8a4b00;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Noto Sans JP",sans-serif}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+header.site{border-bottom:1px solid var(--line);background:var(--wash)}
+header.site .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brandline{font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--fg)}
+.brandline span{color:var(--muted);font-weight:500}
+nav.site{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+nav.site a{text-decoration:none;padding:3px 0;border-bottom:2px solid transparent}
+nav.site a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent);font-weight:600}
+main{padding:34px 0 8px}
+h1{font-size:1.9rem;line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:1.18rem;line-height:1.35;margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h2:first-of-type{border-top:0;padding-top:0}
+h3{font-size:1rem;margin:20px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:1.35em}
+li{margin:0 0 7px}
+strong{font-weight:700}
+small,.small{font-size:.875rem}
+.lede{font-size:1.06rem;color:var(--muted);max-width:60ch}
+.hero{display:block;margin:6px 0 10px;padding:20px 22px;border:2px solid var(--fg);border-radius:12px;
+  font-size:clamp(1.45rem,5.4vw,2.3rem);line-height:1.2;letter-spacing:-.02em;font-weight:800}
+.hero .nb{white-space:nowrap}
+.hero .k{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:6px}
+.callout{border:2px solid var(--ok);border-left-width:8px;border-radius:8px;background:#f2faf6;padding:14px 18px;margin:14px 0}
+.callout p{margin:0 0 10px}
+.callout p:last-child{margin-bottom:0}
+.note{border:1px solid var(--line);border-left:6px solid var(--warn);background:var(--wash);border-radius:8px;padding:12px 16px;color:var(--fg)}
+dl.facts{margin:10px 0 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+dl.facts>div{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+dl.facts>div:first-child{border-top:0}
+dl.facts dt{padding:10px 14px;background:var(--wash);font-weight:650;font-size:.9rem;color:var(--fg)}
+dl.facts dd{padding:10px 14px;margin:0}
+dl.facts dd a{word-break:break-word}
+.split{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:start;margin:18px 0 4px}
+.split>*{min-width:0}
+@media (max-width:700px){
+  .split{grid-template-columns:1fr}
+  dl.facts>div{grid-template-columns:1fr}
+  dl.facts dt{padding-bottom:2px}
+  dl.facts dd{padding-top:0}
+  h1{font-size:1.55rem}
+  .wrap{padding:0 18px}
+  main{padding-top:26px}
+  .phone{max-width:100%;margin:0 auto}
+}
+.phone{max-width:360px;margin:0}
+.phone{border:1px solid var(--line);border-radius:18px;background:var(--wash);padding:12px;box-shadow:0 1px 0 var(--line)}
+.phone-top{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--muted);padding:2px 6px 8px}
+.phone-to{font-size:.78rem;color:var(--muted);padding:0 6px 8px;border-bottom:1px solid var(--line)}
+.phone-body{display:flex;flex-direction:column;gap:8px;padding:12px 4px 6px}
+.bubble{max-width:88%;padding:9px 13px;border-radius:16px;font-size:.92rem;line-height:1.45}
+.bubble.out{align-self:flex-end;background:#1e66f5;color:#fff;border-bottom-right-radius:5px}
+.bubble.in{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.bubble .who{display:block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+.phone-input{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:#fff;font-size:.85rem;color:var(--muted)}
+.phone-input .send{color:var(--accent);font-weight:650}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+ol.steps{counter-reset:step;list-style:none;padding-left:0}
+ol.steps>li{counter-increment:step;position:relative;padding-left:42px;margin-bottom:14px}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--fg);color:#fff;font-size:.85rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+footer.site{border-top:1px solid var(--line);background:var(--wash);margin-top:44px;padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+footer.site nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px;font-size:.9rem}
+footer.site p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<a class="brandline" href="./index.html">herdr voice <span>SMS program pages</span></a>
+<nav class="site" aria-label="Primary"><a href="./index.html">Register (START)</a><a href="./privacy.html">Privacy Policy</a><a href="./terms.html" aria-current="page">Terms of Service</a></nav>
+</div>
+</header>
+<main class="wrap">
+
+<h1>Terms of Service</h1>
+<p class="lede">The rules for using the herdr voice SMS assistant. Effective date: November 28, 2026.</p>
+
+<h2>1. The service</h2>
+<p>herdr voice is a personal SMS assistant. It lets the owner of the phone send a text message to a home-based AI agent system called herdr and receive an automatic reply. Replies are generated automatically, with no human reading each message.</p>
+<p>The service is a personal assistant reachable by text message at +1 (555) 123-4567. You send a message; an automated system interprets it, may act on the operator's home computer using a tool such as herdr, and sends a reply. Replies are automated and no one reads each message before it is sent.</p>
+<p>herdr voice is operated by one individual as a personal project. It is not a company, and the operator is the only employee and the only intended user.</p>
+<p>The service is provided for convenience and may be changed, limited, or stopped at any time. It is not an emergency service and must not be relied on for urgent or safety-critical matters.</p>
+
+<h2>2. Opting in</h2>
+<p>You join the program by texting <strong>START</strong> to +1 (555) 123-4567 from your own mobile phone. That message, sent from your number, is your consent to receive replies from herdr voice. Consent is not a condition of any purchase: the service is free, and nothing is being sold.</p>
+<p>By opting in you agree to these Terms of Service and to the <a href="./privacy.html">Privacy Policy</a>. If you do not agree, do not text START, or text STOP to leave.</p>
+
+<h2>3. Message frequency</h2>
+<p>Message frequency varies. You normally receive one reply per message you send, plus a small number of completion notices, and the program is capped at about 20 messages per day per phone number. Messages may arrive at any hour, including outside business hours.</p>
+
+<h2>4. Cost</h2>
+<p>Message and data rates may apply. herdr voice does not charge you for the service. Your mobile carrier bills message and data usage according to your own plan, and message counts depend on your plan. Check your plan if you are unsure.</p>
+
+<h2>5. Help and cancellation</h2>
+<p><strong>Text HELP for help. Text STOP to cancel.</strong></p>
+<p>HELP returns a short reply with the program name, the program number, and the contact address <a href="mailto:stihahi@gmail.com">stihahi@gmail.com</a>. STOP ends the program for your number: you receive one confirmation message, and then no further messages unless you text START again. You can rejoin at any time by texting START. Carriers may also let you reply with other standard keywords (for example END, CANCEL, UNSUBSCRIBE, or QUIT), which are treated the same way as STOP.</p>
+
+<h2>6. Privacy</h2>
+<p>How your phone number, messages, and consent records are handled is described in the <a href="./privacy.html">Privacy Policy</a>, which forms part of these terms. In short: they are used to run the assistant, they are not sold, and your SMS opt-in data is not shared with third parties or affiliates for marketing or promotional purposes.</p>
+
+<h2>7. Carriers</h2>
+<p>Carriers are not liable for delayed or undelivered messages. Delivery depends on your carrier and on your device, and messages may be delayed, filtered, or lost. herdr voice is not responsible for carrier networks, coverage, or message filtering. Carriers are not liable for any delay or failure to deliver a message.</p>
+
+<h2>8. Acceptable use</h2>
+<ul>
+<li>Use the program from your own phone number, for your own purposes.</li>
+<li>Do not send content that is unlawful, abusive, or that you have no right to send.</li>
+<li>Do not attempt to overload the service, or to send messages on behalf of another person without their agreement.</li>
+<li>Do not rely on the assistant for anything that must be exactly right; check important results yourself.</li>
+</ul>
+<p>The operator may block a number or pause the program to keep it working, and may set a monthly spending or message cap.</p>
+
+<h2>9. No warranty</h2>
+<p>The service is provided "as is" and "as available", without warranties of any kind, whether express or implied, including any implied warranty of merchantability, fitness for a particular purpose, accuracy, and non-infringement. The operator does not warrant that the service will be uninterrupted, timely, secure, or error-free, that messages will be delivered, or that a reply will be correct or complete. Replies are generated automatically and may be wrong, incomplete, or based on stale information.</p>
+
+<h2>10. Limitation of liability</h2>
+<p>To the maximum extent permitted by law, the operator is not liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, profit, or goodwill, arising out of or related to your use of the service. Because the service is free, the operator's total liability for any claim relating to the service is limited to the amount you paid for it, which is zero. Some jurisdictions do not allow certain exclusions, in which case those exclusions apply only to the extent permitted.</p>
+
+<h2>11. Changes to these terms</h2>
+<p>These terms may be updated when the service, the law, or carrier requirements change. The current version is always at this page with the effective date at the top. If a change materially affects your rights, it will be noted on this page and, where appropriate, sent as a short SMS notice before it takes effect. Continuing to use the program after the effective date means you accept the updated terms. If you do not accept them, text STOP.</p>
+
+<h2>12. Governing law</h2>
+<p>These terms are governed by the laws of the United States and of the state in which you reside, without regard to conflict-of-law rules. Any dispute that is not resolved by email will be brought in the courts that have jurisdiction where you reside. If any provision is found unenforceable, the rest remains in effect.</p>
+
+<h2>13. Contact</h2>
+<p>Questions about these terms: <a href="mailto:stihahi@gmail.com">stihahi@gmail.com</a>. For program help by text, send HELP to +1 (555) 123-4567.</p>
+
+<h2>14. Effective date</h2>
+<p>These terms are effective November 28, 2026 and replace any earlier version.</p>
+
+</main>
+<footer class="site">
+<div class="wrap">
+<nav class="footer" aria-label="Footer"><a href="./index.html">Register (START)</a><a href="./privacy.html">Privacy Policy</a><a href="./terms.html" aria-current="page">Terms of Service</a></nav>
+<p><strong>herdr voice</strong> &middot; SMS program number <a href="tel:+15551234567">+1 (555) 123-4567</a> &middot; <a href="mailto:stihahi@gmail.com">stihahi@gmail.com</a></p>
+<p>Effective date: November 28, 2026. These pages are public and require no login.</p>
+</div>
+</footer>
+</body>
+</html>

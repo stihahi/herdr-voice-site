@@ -1,0 +1,6 @@
+# generated pages are committed on purpose (GitHub Pages serves /docs as-is)
+# local preview screenshots from headless Chrome
+.preview/
+
+# OS / editor noise
+.DS_Store
