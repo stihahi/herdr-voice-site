@@ -123,7 +123,7 @@ const ENROLL_PROMPT_JA =
 const ENROLL_DONE_JA =
   `${C.sender}: 登録が完了しました。HELPでヘルプ、STOPで停止。配信頻度は変動し、通信料がかかる場合があります。`;
 const ENROLL_PROMPT_EN =
-  `${C.sender}: Reply Y to confirm ${C.brand} alerts. Msg frequency varies; msg & data rates may apply. Reply STOP to cancel, HELP for help.`;
+  `${C.sender}: Reply Y to confirm ${C.brand} Agent messages. Msg frequency varies; msg & data rates may apply. Reply STOP to cancel, HELP for help.`;
 const ENROLL_DONE_EN =
   `${C.sender}: You're enrolled. Text HELP for help, STOP to cancel. Msg frequency varies; msg & data rates may apply.`;
 
@@ -257,7 +257,8 @@ ${navHtml(current, 'footer')}
 const indexBody = `
 <h1>Register for ${C.brand} text messages</h1>
 <div class="hero"><span class="k">Step 1 of 2</span>Text START to <span class="nb">${C.phone}</span></div>
-<p class="lede">${OPT_IN_SENTENCE} from your own phone, and we reply with a confirmation. <strong>Reply Y</strong> and you are enrolled - that is the whole registration. No form, no account, no app to install. Messages are in English by default; text <strong>JA</strong> any time to switch to Japanese.</p>
+<p class="lede">${OPT_IN_SENTENCE} from your own phone, and we reply with a confirmation. <strong>Reply Y</strong> and you are enrolled. No form, no account, no app to install. Messages are in English by default; text <strong>JA</strong> any time to switch to Japanese.</p>
+<p class="note"><strong>This program is for the operator's own phone. Other numbers will not be enrolled.</strong></p>
 
 <h2>Program at a glance</h2>
 <dl class="facts">
@@ -333,7 +334,7 @@ const privacyBody = `
 <h2>1. Who we are and what this policy covers</h2>
 <p>This policy covers the ${C.serviceName} SMS program (brand and program name: <strong>${C.brand}</strong>, program number ${C.phone}). ${C.description}</p>
 <p>${C.operator}</p>
-<p>Messages from this program arrive with the sender name <strong>${C.sender}</strong>.</p>
+<p>Messages begin with <strong>"${C.sender}:"</strong>.</p>
 <p>This policy applies to the SMS messages exchanged with ${C.phone} and to the public pages that describe the program. It does not cover any other service you use.</p>
 
 <h2>2. Program details</h2>
@@ -341,7 +342,8 @@ const privacyBody = `
 <div><dt>Brand / program name</dt><dd>${C.brand}</dd></div>
 <div><dt>Operated by</dt><dd>${C.operatorName}</dd></div>
 <div><dt>Program number</dt><dd>${C.phone}</dd></div>
-<div><dt>Messages arrive from</dt><dd>${C.sender}</dd></div>
+<div><dt>Message prefix</dt><dd>${C.sender}:</dd></div>
+<div><dt>Who can enroll</dt><dd>The operator's own phone number</dd></div>
 <div><dt>How you opt in</dt><dd>Text START to ${C.phone}, then reply Y to confirm</dd></div>
 <div><dt>How you opt out</dt><dd>Text STOP</dd></div>
 <div><dt>How you get help</dt><dd>Text HELP</dd></div>
@@ -438,7 +440,8 @@ const termsBody = `
 <li>You reply <strong>Y</strong>. That confirmation, sent from your number, is your consent to receive replies from ${C.brand}.</li>
 </ol>
 <p>After your Y reply, we send one final confirmation: <em>${ENROLL_DONE_EN}</em> Enrollment is complete when that message is sent. Messages are in English by default; text <strong>JA</strong> to switch the program to Japanese (<strong>EN</strong> switches back).</p>
-<p>If you send START but do not reply Y, you are not enrolled and nothing further is sent. You can restart at any time by texting START again. Consent is not a condition of any purchase: the service is free, and nothing is being sold. Messages from the program arrive with the sender name <strong>${C.sender}</strong>.</p>
+<p>If you send START but do not reply Y, you are not enrolled and nothing further is sent. You can restart at any time by texting START again. Consent is not a condition of any purchase: the service is free, and nothing is being sold. Messages begin with <strong>"${C.sender}:"</strong>.</p>
+<p>The program is for the operator's own phone. If another number texts START, it is not enrolled, and nothing further is sent to it.</p>
 <p>By opting in you agree to these Terms of Service and to the <a href="./privacy.html">Privacy Policy</a>. If you do not agree, do not text START, or text STOP to leave.</p>
 
 <h2>3. Message frequency</h2>
@@ -455,7 +458,7 @@ const termsBody = `
 <p>How your phone number, messages, and consent records are handled is described in the <a href="./privacy.html">Privacy Policy</a>, which forms part of these terms. In short: they are used to run the assistant, they are not sold, and your SMS opt-in data is not shared with third parties or affiliates for marketing or promotional purposes.</p>
 
 <h2>7. Carriers</h2>
-<p>${CARRIER} Delivery depends on your carrier and on your device, and messages may be delayed, filtered, or lost. ${C.brand} is not responsible for carrier networks, coverage, or message filtering. Carriers are not liable for any delay or failure to deliver a message.</p>
+<p>${CARRIER} Delivery depends on your carrier and on your device, and messages may be delayed, filtered, or lost. ${C.brand} is not responsible for carrier networks, coverage, or message filtering.</p>
 
 <h2>8. Acceptable use</h2>
 <ul>
@@ -562,6 +565,9 @@ const CHECKS = [
   { file: 'index.html', label: 'operator name', phrases: [C.operatorName] },
   { file: 'index.html', label: 'two steps', phrases: ['Step 1 of 2', '<strong>Reply Y</strong>'] },
   { file: 'index.html', label: 'english default + JA switch', phrases: ['text <strong>JA</strong>', '登録が完了しました'] },
+  { file: 'index.html', label: 'operator-only note', phrases: ["This program is for the operator's own phone. Other numbers will not be enrolled."] },
+  { file: 'index.html', label: 'message prefix', phrases: ['Satoshiya Agent:'] },
+  { file: 'terms.html', label: 'operator-only note', phrases: ["The program is for the operator's own phone."] },
   { file: 'terms.html', label: 'language switch', phrases: ['text <strong>JA</strong>', 'EN'] },
   { file: 'privacy.html', label: 'brand and number', phrases: [C.brand, C.phone] },
   { file: 'privacy.html', label: 'processor (Twilio)', phrases: ['Twilio'] },
