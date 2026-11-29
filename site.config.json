@@ -4,11 +4,12 @@
   "phone": "+1 (747) 302-4368",
   "contactEmail": "stihahi@gmail.com",
   "effectiveDate": "2026-11-28",
-  "operator": "Satoshiya is operated by one individual as a personal project. It is not a company, and the operator is the only employee and the only intended user.",
-  "serviceDescription": "Satoshiya is a personal SMS assistant. It lets the owner of the phone send a text message to a home-based AI assistant system that runs on the operator's own computer, and receive an automatic reply. Replies are generated automatically, with no human reading each message.",
+  "operator": "Satoshiya is operated by Satoshi Iwai. It is a personal project, not a company: the operator is the only employee and the only intended user.",
+  "serviceDescription": "Satoshiya is a personal SMS assistant. It lets the owner of the phone send a text message to a home-based AI assistant system that runs on the operator's own computer, and receive an automatic reply. Replies are generated and sent automatically, without a person reviewing each one first.",
   "maxMessagesPerDay": 20,
   "retentionDays": 90,
   "logRetentionDays": 30,
   "siteUrl": "https://stihahi.github.io/herdr-voice-site",
-  "senderName": "Satoshiya Agent"
+  "senderName": "Satoshiya Agent",
+  "operatorName": "Satoshi Iwai"
 }

@@ -96,6 +96,7 @@ const C = {
   emailRaw: cfg.contactEmail,
   eff: esc(effLabel),
   operator: esc(cfg.operator),
+  operatorName: esc(cfg.operatorName),
   description: esc(cfg.serviceDescription),
   maxPerDay: String(cfg.maxMessagesPerDay),
   retention: String(cfg.retentionDays),
@@ -109,6 +110,8 @@ const NO_SHARE_1 =
   'We do not share your SMS opt-in data with third parties or affiliates for marketing or promotional purposes.';
 const NO_SHARE_2 =
   'No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.';
+const NO_SELL_SHARE =
+  'We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.';
 const HELP_STOP = 'Text HELP for help. Text STOP to cancel.';
 const RATES = 'Message and data rates may apply.';
 const FREQUENCY = 'Message frequency varies.';
@@ -249,8 +252,8 @@ ${navHtml(current, 'footer')}
 // ---------------------------------------------------------------- index -----
 const indexBody = `
 <h1>Register for ${C.brand} text messages</h1>
-<div class="hero"><span class="k">Step 1 - the only step</span>Text START to <span class="nb">${C.phone}</span></div>
-<p class="lede">${OPT_IN_SENTENCE} is the first step. We reply asking you to confirm, you reply <strong>Y</strong>, and you are enrolled. No form, no account, no app to install.</p>
+<div class="hero"><span class="k">Step 1 of 2</span>Text START to <span class="nb">${C.phone}</span></div>
+<p class="lede">${OPT_IN_SENTENCE} from your own phone, and we reply with a confirmation. <strong>Reply Y</strong> and you are enrolled - that is the whole registration. No form, no account, no app to install.</p>
 
 <h2>Program at a glance</h2>
 <dl class="facts">
@@ -324,12 +327,15 @@ const privacyBody = `
 <h2>1. Who we are and what this policy covers</h2>
 <p>This policy covers the ${C.serviceName} SMS program (brand and program name: <strong>${C.brand}</strong>, program number ${C.phone}). ${C.description}</p>
 <p>${C.operator}</p>
+<p>Messages from this program arrive with the sender name <strong>${C.sender}</strong>.</p>
 <p>This policy applies to the SMS messages exchanged with ${C.phone} and to the public pages that describe the program. It does not cover any other service you use.</p>
 
 <h2>2. Program details</h2>
 <dl class="facts">
 <div><dt>Brand / program name</dt><dd>${C.brand}</dd></div>
+<div><dt>Operated by</dt><dd>${C.operatorName}</dd></div>
 <div><dt>Program number</dt><dd>${C.phone}</dd></div>
+<div><dt>Messages arrive from</dt><dd>${C.sender}</dd></div>
 <div><dt>How you opt in</dt><dd>Text START to ${C.phone}, then reply Y to confirm</dd></div>
 <div><dt>How you opt out</dt><dd>Text STOP</dd></div>
 <div><dt>How you get help</dt><dd>Text HELP</dd></div>
@@ -363,6 +369,7 @@ const privacyBody = `
 <div class="callout">
 <p>${NO_SHARE_1}</p>
 <p>${NO_SHARE_2}</p>
+<p>${NO_SELL_SHARE}</p>
 </div>
 <p>Concretely: the fact that you opted in, your mobile number, and the content of your messages are used to operate this program only. They are not sold, rented, or traded, and they are not handed to affiliates or partners for their own marketing. No mobile information is shared with third parties or affiliates for marketing or promotional purposes, and no mobile information is shared with third parties for their own purposes at all.</p>
 
@@ -378,13 +385,13 @@ const privacyBody = `
 <h2>6. How long we keep information</h2>
 <ul>
 <li><strong>Conversation content</strong> (messages and replies): up to ${C.retention} days, so that follow-up messages can refer to earlier ones, then deleted.</li>
-<li><strong>Opt-in and opt-out records:</strong> kept while your number is in the program and for as long as needed afterwards to prove consent and to keep honoring your choice.</li>
+<li><strong>Opt-in and opt-out records:</strong> kept while your number is in the program, and for ${C.retention} days after you leave it, so the consent record can still be shown if it is questioned.</li>
 <li><strong>Technical logs:</strong> up to ${C.logRetention} days.</li>
 </ul>
 <p>When you text STOP, the conversation content is no longer used for replies and is deleted on the same schedule. If you ask us to delete your data, we delete it sooner (see section 9).</p>
 
 <h2>7. How we protect information</h2>
-<p>Messages travel to us over HTTPS, and requests from the messaging provider are verified with the provider's request signature before they are processed, so a message that does not come from the provider is rejected. Only the program number's owner can read the conversation. Stored messages sit on a computer the operator controls, and access is limited to the operator's own devices and accounts. No method of transmission or storage is completely secure, so we cannot promise absolute security, but the amount of data held is deliberately small: one phone number, message text, and delivery records.</p>
+<p>Messages travel to us over HTTPS, and requests from the messaging provider are verified with the provider's request signature before they are processed, so a message that does not come from the provider is rejected. Only the account owner (the sole recipient) can view messages. Stored messages sit on a computer the operator controls, and access is limited to the operator's own devices and accounts. No method of transmission or storage is completely secure, so we cannot promise absolute security, but the amount of data held is deliberately small: one phone number, message text, and delivery records.</p>
 
 <h2>8. Children</h2>
 <p>The program is intended for adults and is not directed to children under 13. We do not knowingly collect information from anyone under 13. Because the program is operated for a single phone number, a child's number is only involved if the owner registers it. If you believe a child's number is in the program, text STOP from that number or email <a href="mailto:${C.email}">${C.email}</a> and it will be removed.</p>
@@ -414,12 +421,17 @@ const termsBody = `
 
 <h2>1. The service</h2>
 <p>${C.description}</p>
-<p>The service is a personal assistant reachable by text message at ${C.phone}. You send a message; an automated system interprets it, may act on the operator's home computer, and sends a reply. Replies are automated and no one reads each message before it is sent.</p>
+<p>The service is a personal assistant reachable by text message at ${C.phone}. You send a message; an automated system interprets it, may act on the operator's home computer, and sends a reply. Replies are automated and are sent without a person reviewing each reply first; afterwards, only the account owner (the sole recipient) can view messages.</p>
 <p>${C.operator}</p>
 <p>The service is provided for convenience and may be changed, limited, or stopped at any time. It is not an emergency service and must not be relied on for urgent or safety-critical matters.</p>
 
 <h2>2. Opting in</h2>
-<p>You join the program in two steps. First you text <strong>START</strong> to ${C.phone} from your own mobile phone; we reply asking you to confirm. Then you reply <strong>Y</strong>. That confirmation, sent from your number, is your consent to receive replies from ${C.brand}. Consent is not a condition of any purchase: the service is free, and nothing is being sold.</p>
+<p>You join the program in two steps:</p>
+<ol>
+<li>You text <strong>START</strong> to ${C.phone} from your own mobile phone. We reply asking you to confirm.</li>
+<li>You reply <strong>Y</strong>. That confirmation, sent from your number, is your consent to receive replies from ${C.brand}.</li>
+</ol>
+<p>If you send START but do not reply Y, you are not enrolled and nothing further is sent. Messages from the program arrive with the sender name <strong>${C.sender}</strong>. Consent is not a condition of any purchase: the service is free, and nothing is being sold.</p>
 <p>If you send START and do not reply Y, you are not enrolled and no further messages are sent. You can restart at any time by texting START again.</p>
 <p>By opting in you agree to these Terms of Service and to the <a href="./privacy.html">Privacy Policy</a>. If you do not agree, do not text START, or text STOP to leave.</p>
 
@@ -532,6 +544,15 @@ const CHECKS = [
     label: 'no-share sentence 2',
     phrases: [NO_SHARE_2],
   },
+  { file: 'privacy.html', label: 'no sell / share (CTIA)', phrases: [NO_SELL_SHARE] },
+  {
+    file: 'privacy.html',
+    label: 'operator name and sender',
+    phrases: ['Satoshiya is operated by Satoshi Iwai.', C.sender],
+  },
+  { file: 'privacy.html', label: 'only the owner can view', phrases: ['Only the account owner (the sole recipient) can view messages.'] },
+  { file: 'terms.html', label: 'operator name and sender', phrases: ['Satoshiya is operated by Satoshi Iwai.', C.sender] },
+  { file: 'index.html', label: 'two steps', phrases: ['Step 1 of 2', '<strong>Reply Y</strong>'] },
   { file: 'privacy.html', label: 'brand and number', phrases: [C.brand, C.phone] },
   { file: 'privacy.html', label: 'processor (Twilio)', phrases: ['Twilio'] },
   { file: 'privacy.html', label: 'contact and effective date', phrases: [C.email, C.eff] },
