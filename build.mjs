@@ -305,7 +305,7 @@ const indexBody = `
 
 <h2>Why you have to text START first</h2>
 <p>US carriers require every SMS program to have a recorded opt-in. For this program that record is the keyword exchange itself: you text <strong>START</strong> to ${C.phone}, we reply asking you to confirm, and your <strong>Y</strong> reply is the confirmation we keep. A number that sends START but never confirms is not enrolled.</p>
-<p>Nothing is added on your behalf. The operator cannot subscribe your phone number from a web form, and your number is not placed in the program until your own phone sends the keyword. That is why registration is one text message rather than a signup page.</p>
+<p>Nothing is added on your behalf. The operator cannot subscribe your phone number from a web form, and your number is not placed in the program until your own phone sends the keyword. That is why registration is done by text message rather than a signup page.</p>
 <p>If a number has never sent START, it receives no messages from ${C.brand}. You can leave at any time with STOP, and rejoin later with START.</p>
 
 <h2>Message frequency</h2>
@@ -439,6 +439,7 @@ const termsBody = `
 <li>You text <strong>START</strong> to ${C.phone} from your own mobile phone. We reply asking you to confirm.</li>
 <li>You reply <strong>Y</strong>. That confirmation, sent from your number, is your consent to receive replies from ${C.brand}.</li>
 </ol>
+<p>After step 1 we send this confirmation: <em>${ENROLL_PROMPT_EN}</em></p>
 <p>After your Y reply, we send one final confirmation: <em>${ENROLL_DONE_EN}</em> Enrollment is complete when that message is sent. Messages are in English by default; text <strong>JA</strong> to switch the program to Japanese (<strong>EN</strong> switches back).</p>
 <p>If you send START but do not reply Y, you are not enrolled and nothing further is sent. You can restart at any time by texting START again. Consent is not a condition of any purchase: the service is free, and nothing is being sold. Messages begin with <strong>"${C.sender}:"</strong>.</p>
 <p>The program is for the operator's own phone. If another number texts START, it is not enrolled, and nothing further is sent to it.</p>
@@ -561,6 +562,7 @@ const CHECKS = [
   },
   { file: 'privacy.html', label: 'only the owner can view', phrases: ['Only the account owner (the sole recipient) can view messages.'] },
   { file: 'terms.html', label: 'operator name and sender', phrases: ['Satoshiya is operated by Satoshi Iwai.', C.sender] },
+  { file: 'terms.html', label: 'enrollment prompt quoted', phrases: ['Reply Y to confirm Satoshiya Agent messages'] },
   { file: 'terms.html', label: 'enrollment complete message', phrases: ["You're enrolled", 'Enrollment is complete'] },
   { file: 'index.html', label: 'operator name', phrases: [C.operatorName] },
   { file: 'index.html', label: 'two steps', phrases: ['Step 1 of 2', '<strong>Reply Y</strong>'] },
