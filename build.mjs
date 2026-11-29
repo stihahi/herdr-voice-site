@@ -118,9 +118,13 @@ const FREQUENCY = 'Message frequency varies.';
 const CARRIER =
   'Carriers are not liable for delayed or undelivered messages.';
 // 登録はダブルオプトイン（START -> Y の確認）。実際に送る文面と同じものを載せる。
-const ENROLL_PROMPT =
+const ENROLL_PROMPT_JA =
+  `${C.sender}: 確認のため「Y」と返信してください。配信頻度は変動し、通信料がかかる場合があります。STOPで停止、HELPでヘルプ。`;
+const ENROLL_DONE_JA =
+  `${C.sender}: 登録が完了しました。HELPでヘルプ、STOPで停止。配信頻度は変動し、通信料がかかる場合があります。`;
+const ENROLL_PROMPT_EN =
   `${C.sender}: Reply Y to confirm ${C.brand} alerts. Msg frequency varies; msg & data rates may apply. Reply STOP to cancel, HELP for help.`;
-const ENROLL_DONE =
+const ENROLL_DONE_EN =
   `${C.sender}: You're enrolled. Text HELP for help, STOP to cancel. Msg frequency varies; msg & data rates may apply.`;
 
 // ------------------------------------------------------------------- css ----
@@ -253,7 +257,7 @@ ${navHtml(current, 'footer')}
 const indexBody = `
 <h1>Register for ${C.brand} text messages</h1>
 <div class="hero"><span class="k">Step 1 of 2</span>Text START to <span class="nb">${C.phone}</span></div>
-<p class="lede">${OPT_IN_SENTENCE} from your own phone, and we reply with a confirmation. <strong>Reply Y</strong> and you are enrolled - that is the whole registration. No form, no account, no app to install.</p>
+<p class="lede">${OPT_IN_SENTENCE} from your own phone, and we reply with a confirmation. <strong>Reply Y</strong> and you are enrolled - that is the whole registration. No form, no account, no app to install. Messages are in Japanese by default; text <strong>EN</strong> any time to switch to English.</p>
 
 <h2>Program at a glance</h2>
 <dl class="facts">
@@ -264,6 +268,7 @@ const indexBody = `
 <div><dt>To get help</dt><dd>Text <strong>HELP</strong></dd></div>
 <div><dt>Message frequency</dt><dd>Varies; up to about ${C.maxPerDay} messages per day</dd></div>
 <div><dt>Cost</dt><dd>Message and data rates may apply</dd></div>
+<div><dt>Language</dt><dd>Japanese by default; English available (text <strong>EN</strong>)</dd></div>
 <div><dt>Privacy and terms</dt><dd><a href="./privacy.html">Privacy Policy</a> &middot; <a href="./terms.html">Terms of Service</a></dd></div>
 </dl>
 
@@ -278,14 +283,15 @@ const indexBody = `
 <div class="phone-to">To: ${C.phone}</div>
 <div class="phone-body">
 <div class="bubble out"><span class="who">You</span>START</div>
-<div class="bubble in">${ENROLL_PROMPT}</div>
+<div class="bubble in">${ENROLL_PROMPT_JA}</div>
 <div class="bubble out"><span class="who">You</span>Y</div>
-<div class="bubble in">${ENROLL_DONE}</div>
+<div class="bubble in">${ENROLL_DONE_JA}</div>
 </div>
 <div class="phone-input"><span>Text Message</span><span class="send">Send</span></div>
 </div>
 <div>
 <p>You type <strong>START</strong> in the phone's own SMS app, to ${C.phone} - the same way you text any other contact. Nothing to install and no link to open.</p>
+<p class="note">The exchange above is in Japanese, the default language. In English it reads: <em>${ENROLL_PROMPT_EN}</em> then <em>${ENROLL_DONE_EN}</em></p>
 <p>Those two replies are the only messages you get until you send something else. If you never reply <strong>Y</strong>, nothing else is sent to your number. After you are enrolled, you get:</p>
 <ul>
 <li>Replies to the messages you send - results, short status summaries, and confirmations.</li>
@@ -431,7 +437,7 @@ const termsBody = `
 <li>You text <strong>START</strong> to ${C.phone} from your own mobile phone. We reply asking you to confirm.</li>
 <li>You reply <strong>Y</strong>. That confirmation, sent from your number, is your consent to receive replies from ${C.brand}.</li>
 </ol>
-<p>After your Y reply, we send one final confirmation: <em>${ENROLL_DONE}</em> Enrollment is complete when that message is sent.</p>
+<p>After your Y reply, we send one final confirmation: <em>${ENROLL_DONE_JA}</em> Enrollment is complete when that message is sent. Messages are in Japanese by default; text <strong>EN</strong> to switch the program to English (<strong>JA</strong> switches back).</p>
 <p>If you send START but do not reply Y, you are not enrolled and nothing further is sent. You can restart at any time by texting START again. Consent is not a condition of any purchase: the service is free, and nothing is being sold. Messages from the program arrive with the sender name <strong>${C.sender}</strong>.</p>
 <p>By opting in you agree to these Terms of Service and to the <a href="./privacy.html">Privacy Policy</a>. If you do not agree, do not text START, or text STOP to leave.</p>
 
@@ -552,9 +558,11 @@ const CHECKS = [
   },
   { file: 'privacy.html', label: 'only the owner can view', phrases: ['Only the account owner (the sole recipient) can view messages.'] },
   { file: 'terms.html', label: 'operator name and sender', phrases: ['Satoshiya is operated by Satoshi Iwai.', C.sender] },
-  { file: 'terms.html', label: 'enrollment complete message', phrases: ["You're enrolled", 'Enrollment is complete'] },
+  { file: 'terms.html', label: 'enrollment complete message', phrases: ['登録が完了しました', 'Enrollment is complete'] },
   { file: 'index.html', label: 'operator name', phrases: [C.operatorName] },
   { file: 'index.html', label: 'two steps', phrases: ['Step 1 of 2', '<strong>Reply Y</strong>'] },
+  { file: 'index.html', label: 'japanese default + EN switch', phrases: ['登録が完了しました', 'text <strong>EN</strong>'] },
+  { file: 'terms.html', label: 'language switch', phrases: ['text <strong>EN</strong>', 'JA'] },
   { file: 'privacy.html', label: 'brand and number', phrases: [C.brand, C.phone] },
   { file: 'privacy.html', label: 'processor (Twilio)', phrases: ['Twilio'] },
   { file: 'privacy.html', label: 'contact and effective date', phrases: [C.email, C.eff] },
