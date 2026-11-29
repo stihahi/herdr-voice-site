@@ -37,7 +37,7 @@ docs/              生成物（コミットする。ここが GitHub Pages の�
      "brand": "herdr voice",
      "serviceName": "herdr voice",
      "phone": "+1 (555) 123-4567",     <- 実番号（例 "+1 415 555 0100" でも可。数字が 10〜15 桁）
-     "contactEmail": "stihahi@gmail.com",
+     "contactEmail": "mpstihahi@gmail.com",
      "effectiveDate": "2026-11-28",     <- YYYY-MM-DD
      "operator": "...",                 <- 運営者の説明文
      "serviceDescription": "...",       <- サービスの説明文
@@ -114,7 +114,7 @@ A2P 10DLC / Toll-Free の審査で見られる項目と、このサイトでの�
 | 安全管理 | §7 | — |
 | 未成年 | §8 | — |
 | 変更通知 | §10 | — |
-| 連絡先 | §11 | `stihahi@gmail.com` |
+| 連絡先 | §11 | `mpstihahi@gmail.com` |
 | 施行日 | 冒頭と §12 | `November 28, 2026` |
 
 ### 利用規約 `docs/terms.html`
@@ -124,7 +124,7 @@ A2P 10DLC / Toll-Free の審査で見られる項目と、このサイトでの�
 | サービスの説明 | §1 | — |
 | メッセージ頻度（目安 1 日 20 通） | §3 | `Message frequency varies.` |
 | 料金がかかる場合がある | §4 | `Message and data rates may apply.` |
-| 問い合わせ先 | §5, §13 | `stihahi@gmail.com` |
+| 問い合わせ先 | §5, §13 | `mpstihahi@gmail.com` |
 | HELP / STOP を太字で | §5 | `Text HELP for help. Text STOP to cancel.` |
 | プライバシーポリシーへのリンク | §6 | `./privacy.html` |
 | キャリア免責 | §7 | `Carriers are not liable for delayed or undelivered messages.` |
